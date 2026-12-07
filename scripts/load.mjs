@@ -5,7 +5,7 @@ import { performance } from 'node:perf_hooks';
 const [base = 'http://127.0.0.1:8080', scenario = 'baseline', report] = process.argv.slice(2);
 const profiles = {
   baseline: [[8, 30]],
-  stress: [[16, 10], [32, 10], [64, 10], [128, 10], [256, 10], [512, 10]],
+  stress: [[16, 10], [32, 10], [64, 10], [128, 10], [256, 10], [512, 10], [768, 10], [1024, 10]],
   spike: [[8, 10], [256, 10], [8, 10]],
   soak: [[16, 180]],
   ci: [[8, 30]],

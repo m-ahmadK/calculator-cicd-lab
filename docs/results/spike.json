@@ -1,0 +1,39 @@
+{
+  "scenario": "spike",
+  "goals": {
+    "p95Ms": 500,
+    "errorPct": 1
+  },
+  "results": [
+    {
+      "users": 8,
+      "seconds": 10,
+      "requests": 10343,
+      "errors": 0,
+      "meanMs": 7.67665971188241,
+      "p95Ms": 14.63539999999989,
+      "requestsPerSecond": 1033.7395787621656,
+      "errorPct": 0
+    },
+    {
+      "users": 256,
+      "seconds": 10,
+      "requests": 17994,
+      "errors": 0,
+      "meanMs": 143.179895554074,
+      "p95Ms": 174.98909999999887,
+      "requestsPerSecond": 1759.323731366656,
+      "errorPct": 0
+    },
+    {
+      "users": 8,
+      "seconds": 10,
+      "requests": 16607,
+      "errors": 0,
+      "meanMs": 4.815775293550945,
+      "p95Ms": 8.574300000000221,
+      "requestsPerSecond": 1660.269342735188,
+      "errorPct": 0
+    }
+  ]
+}

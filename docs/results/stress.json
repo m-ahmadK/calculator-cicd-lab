@@ -1,0 +1,69 @@
+{
+  "scenario": "stress",
+  "goals": {
+    "p95Ms": 500,
+    "errorPct": 1
+  },
+  "results": [
+    {
+      "users": 16,
+      "seconds": 10,
+      "requests": 14554,
+      "errors": 0,
+      "meanMs": 10.833492696165942,
+      "p95Ms": 19.11590000000001,
+      "requestsPerSecond": 1454.8607704040576,
+      "errorPct": 0
+    },
+    {
+      "users": 32,
+      "seconds": 10,
+      "requests": 16158,
+      "errors": 0,
+      "meanMs": 19.81265120064367,
+      "p95Ms": 31.3841999999986,
+      "requestsPerSecond": 1614.3015729939154,
+      "errorPct": 0
+    },
+    {
+      "users": 64,
+      "seconds": 10,
+      "requests": 16395,
+      "errors": 0,
+      "meanMs": 39.06250731930462,
+      "p95Ms": 57.88470000000234,
+      "requestsPerSecond": 1635.6322694414198,
+      "errorPct": 0
+    },
+    {
+      "users": 128,
+      "seconds": 10,
+      "requests": 17511,
+      "errors": 0,
+      "meanMs": 73.22339066301184,
+      "p95Ms": 107.12870000000112,
+      "requestsPerSecond": 1742.0828225231658,
+      "errorPct": 0
+    },
+    {
+      "users": 256,
+      "seconds": 10,
+      "requests": 16361,
+      "errors": 0,
+      "meanMs": 157.298347521546,
+      "p95Ms": 212.86959999999817,
+      "requestsPerSecond": 1623.3315718881038,
+      "errorPct": 0
+    },
+    {
+      "users": 512,
+      "seconds": 10,
+      "requests": 18927,
+      "errors": 0,
+      "meanMs": 272.23383570560725,
+      "p95Ms": 365.3029999999999,
+      "requestsPerSecond": 1865.2276770695762,
+      "errorPct": 0
+    }
+  ]
+}

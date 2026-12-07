@@ -1,5 +1,7 @@
 # Calculator API CI/CD Lab
 
+[![CI](https://github.com/m-ahmadK/calculator-cicd-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/m-ahmadK/calculator-cicd-lab/actions/workflows/ci.yml)
+
 A small Node.js HTTP service with no third-party application dependencies. It accepts safe integers and returns JSON.
 
 | Request | Example response |

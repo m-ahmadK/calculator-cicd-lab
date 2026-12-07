@@ -23,3 +23,5 @@ Use a gitignored `.env` for local configuration. Run `node --env-file=.env src/s
 Use `npm run load -- http://127.0.0.1:8080 baseline load-results/baseline.json` to measure the running lab server. Scenario names are `baseline`, `stress`, `spike`, `soak`, and `ci`.
 
 See [PIPELINE.md](PIPELINE.md) for the workflow and [LAB_REPORT.md](LAB_REPORT.md) for the lab record.
+
+Missing, empty or invalid operands return HTTP 400.

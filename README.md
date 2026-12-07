@@ -7,7 +7,7 @@ A small Node.js HTTP service with no third-party application dependencies. It ac
 | `GET /add?a=2&b=3` | `{"result":5}` |
 | `GET /multiply?a=2&b=3` | `{"result":6}` |
 | `GET /divide?a=7&b=2` | `{"result":3.5}` |
-| `GET /health` | Readiness status and the active environment |
+| `GET /health` | Readiness, active environment, and whether its configuration is present |
 
 Use Node.js 24.21.0 and npm. Run `npm ci`, `npm run lint`, `npm run coverage`, then `npm start`. Open [a sample request](http://localhost:8080/add?a=2&b=3).
 

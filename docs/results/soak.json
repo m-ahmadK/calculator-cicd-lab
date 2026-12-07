@@ -1,0 +1,19 @@
+{
+  "scenario": "soak",
+  "goals": {
+    "p95Ms": 500,
+    "errorPct": 1
+  },
+  "results": [
+    {
+      "users": 16,
+      "seconds": 180,
+      "requests": 300496,
+      "errors": 0,
+      "meanMs": 9.574620807598302,
+      "p95Ms": 16.31700000001001,
+      "requestsPerSecond": 1669.3659812823128,
+      "errorPct": 0
+    }
+  ]
+}

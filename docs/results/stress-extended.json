@@ -1,0 +1,29 @@
+{
+  "scenario": "stress",
+  "goals": {
+    "p95Ms": 500,
+    "errorPct": 1
+  },
+  "results": [
+    {
+      "users": 768,
+      "seconds": 10,
+      "requests": 11846,
+      "errors": 0,
+      "meanMs": 642.3576345855148,
+      "p95Ms": 1409.2062999999998,
+      "requestsPerSecond": 1160.4809014830378,
+      "errorPct": 0
+    },
+    {
+      "users": 1024,
+      "seconds": 10,
+      "requests": 14453,
+      "errors": 0,
+      "meanMs": 715.6509351414945,
+      "p95Ms": 1040.606600000001,
+      "requestsPerSecond": 1404.5632143193498,
+      "errorPct": 0
+    }
+  ]
+}

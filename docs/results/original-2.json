@@ -1,0 +1,19 @@
+{
+  "scenario": "baseline",
+  "goals": {
+    "p95Ms": 500,
+    "errorPct": 1
+  },
+  "results": [
+    {
+      "users": 8,
+      "seconds": 15,
+      "requests": 18699,
+      "errors": 0,
+      "meanMs": 6.388596727097685,
+      "p95Ms": 10.13379999999961,
+      "requestsPerSecond": 1246.3523248660026,
+      "errorPct": 0
+    }
+  ]
+}

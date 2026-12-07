@@ -1,0 +1,102 @@
+
+> calculator-ci-lab@1.0.0 coverage
+> node --test --experimental-test-coverage --test-coverage-include=src/app.mjs --test-coverage-lines=85
+
+TAP version 13
+# Subtest: core arithmetic handles zero, negatives and fractions
+ok 1 - core arithmetic handles zero, negatives and fractions
+  ---
+  duration_ms: 6.09119
+  type: 'test'
+  ...
+# Subtest: core arithmetic rejects unrecognized operations and unsafe results
+ok 2 - core arithmetic rejects unrecognized operations and unsafe results
+  ---
+  duration_ms: 0.458089
+  type: 'test'
+  ...
+# Subtest: /add?a=5&b=8
+ok 3 - /add?a=5&b=8
+  ---
+  duration_ms: 28.873034
+  type: 'test'
+  ...
+# Subtest: /multiply?a=0&b=5
+ok 4 - /multiply?a=0&b=5
+  ---
+  duration_ms: 4.595968
+  type: 'test'
+  ...
+# Subtest: /divide?a=-5&b=2
+ok 5 - /divide?a=-5&b=2
+  ---
+  duration_ms: 2.809327
+  type: 'test'
+  ...
+# Subtest: /divide?a=5&b=0
+ok 6 - /divide?a=5&b=0
+  ---
+  duration_ms: 2.350166
+  type: 'test'
+  ...
+# Subtest: /add?b=7
+ok 7 - /add?b=7
+  ---
+  duration_ms: 2.426745
+  type: 'test'
+  ...
+# Subtest: /add?a=&b=7
+ok 8 - /add?a=&b=7
+  ---
+  duration_ms: 1.973885
+  type: 'test'
+  ...
+# Subtest: /multiply?a=%23&b=7
+ok 9 - /multiply?a=%23&b=7
+  ---
+  duration_ms: 1.897012
+  type: 'test'
+  ...
+# Subtest: /add?a=9007199254740992&b=7
+ok 10 - /add?a=9007199254740992&b=7
+  ---
+  duration_ms: 2.04534
+  type: 'test'
+  ...
+# Subtest: /other
+ok 11 - /other
+  ---
+  duration_ms: 3.581001
+  type: 'test'
+  ...
+# Subtest: health reports status and never exposes the secret value
+ok 12 - health reports status and never exposes the secret value
+  ---
+  duration_ms: 2.444473
+  type: 'test'
+  ...
+# Subtest: unsupported methods return 405
+ok 13 - unsupported methods return 405
+  ---
+  duration_ms: 2.392682
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.178595
+# start of coverage report
+# ----------------------------------------------------------
+# file      | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------
+# src       |        |          |         | 
+#  app.mjs  |  95.45 |    96.43 |  100.00 | 42-43
+# ----------------------------------------------------------
+# all files |  95.45 |    96.43 |  100.00 | 
+# ----------------------------------------------------------
+# end of coverage report

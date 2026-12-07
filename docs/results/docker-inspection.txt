@@ -1,0 +1,10 @@
+docker ps
+CONTAINER ID   IMAGE                     COMMAND                  CREATED         STATUS         PORTS                       NAMES
+a852815bf62f   calculator-ci-lab:local   "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes   127.0.0.1:18080->8080/tcp   zash-calculator-lab
+docker images
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+calculator-ci-lab:local   91b96d5dc595        245MB         62.2MB   U    
+docker logs
+Calculator listening on port 8080
+docker exec id
+uid=1000(node) gid=1000(node) groups=1000(node)

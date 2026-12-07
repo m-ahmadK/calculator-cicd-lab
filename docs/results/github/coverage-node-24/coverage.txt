@@ -1,0 +1,35 @@
+
+> calculator-ci-lab@1.0.0 coverage
+> node --test --experimental-test-coverage --test-coverage-include=src/app.mjs --test-coverage-lines=85
+
+✔ core arithmetic handles zero, negatives and fractions (5.163451ms)
+✔ core arithmetic rejects unrecognized operations and unsafe results (0.397213ms)
+✔ /add?a=5&b=8 (34.706061ms)
+✔ /multiply?a=0&b=5 (3.94209ms)
+✔ /divide?a=-5&b=2 (2.906095ms)
+✔ /divide?a=5&b=0 (1.407779ms)
+✔ /add?b=7 (3.71529ms)
+✔ /add?a=&b=7 (2.607024ms)
+✔ /multiply?a=%23&b=7 (1.579687ms)
+✔ /add?a=9007199254740992&b=7 (1.774507ms)
+✔ /other (3.373323ms)
+✔ health reports status and never exposes the secret value (1.720927ms)
+✔ unsupported methods return 405 (1.851967ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.688683
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ src       |        |          |         | 
+ℹ  app.mjs  |  95.45 |    96.43 |  100.00 | 42-43
+ℹ ----------------------------------------------------------
+ℹ all files |  95.45 |    96.43 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

@@ -1,0 +1,87 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: |
+          set -o pipefail
+          npm run coverage | tee coverage.txt
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: coverage-node-${{ matrix.node }}
+          path: coverage.txt
+  container:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build -t calculator:test .
+      - run: |
+          docker run -d --name calculator -p 127.0.0.1:8080:8080 calculator:test
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:8080/health | jq -e '.status == "ok"'
+      - if: always()
+        run: docker logs calculator
+  load:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          node src/server.mjs &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:8080/health
+          npm run load -- http://127.0.0.1:8080 ci results.json
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: load-results
+          path: results.json
+  fork-secrets:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify repository secrets are unavailable to fork PRs
+        env:
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+        run: |
+          test -z "$APP_SECRET"
+          echo 'Repository secret unavailable to fork PR'
+  required:
+    name: Required CI
+    if: always()
+    needs: [test, container, load]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq -e 'all(.[]; . == "success")' <<< "$RESULTS"

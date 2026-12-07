@@ -1,0 +1,27 @@
+name: Deploy image
+on:
+  workflow_call:
+    inputs:
+      image-sha:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      image-sha:
+        description: Previously published full commit SHA for rollback
+        required: true
+        type: string
+permissions:
+  packages: read
+jobs:
+  staging:
+    uses: ./.github/workflows/simulate.yml
+    with:
+      environment: staging
+      image-sha: ${{ inputs.image-sha }}
+  production:
+    needs: staging
+    uses: ./.github/workflows/simulate.yml
+    with:
+      environment: production
+      image-sha: ${{ inputs.image-sha }}

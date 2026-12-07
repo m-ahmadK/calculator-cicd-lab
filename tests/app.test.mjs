@@ -24,6 +24,8 @@ test('core arithmetic rejects unrecognized operations and unsafe results', () =>
 
 for (const [path, status, body] of [
   ['/add?a=5&b=8', 200, { result: 13 }],
+  ['/subtract?a=5&b=8', 200, { result: -3 }],
+  ['/subtract?a=9007199254740991&b=-1', 400, { error: 'Result out of range' }],
   ['/multiply?a=0&b=5', 200, { result: 0 }],
   ['/divide?a=-5&b=2', 200, { result: -2.5 }],
   ['/divide?a=5&b=0', 400, { error: 'Cannot divide by zero' }],

@@ -1,0 +1,13 @@
+{
+  "name": "calculator-ci-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "lint": "node scripts/check.mjs",
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/app.mjs --test-coverage-lines=85",
+    "load": "node scripts/load.mjs"
+  }
+}

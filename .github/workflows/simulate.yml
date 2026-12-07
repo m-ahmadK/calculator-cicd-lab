@@ -1,0 +1,36 @@
+name: Simulate deployment
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      image-sha:
+        type: string
+        required: true
+permissions:
+  packages: read
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Pull and verify the container in the deployment environment
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          APP_ENV: ${{ inputs.environment }}
+          SHA: ${{ inputs.image-sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          test -n "$APP_SECRET"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$SHA"
+          printf %s "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$image"
+          docker run -d --name calculator -p 127.0.0.1:8080:8080 -e APP_ENV -e APP_SECRET "$image"
+          trap 'docker rm -f calculator >/dev/null' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:8080/health |
+            jq -e --arg env "$APP_ENV" '.status == "ok" and .environment == $env and .configured'
+          printf 'Verified %s in %s\n' "$SHA" "$APP_ENV"

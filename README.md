@@ -7,6 +7,7 @@ A small Node.js HTTP service with no third-party application dependencies. It ac
 | Request | Example response |
 | --- | --- |
 | `GET /add?a=2&b=3` | `{"result":5}` |
+| `GET /subtract?a=5&b=8` | `{"result":-3}` |
 | `GET /multiply?a=2&b=3` | `{"result":6}` |
 | `GET /divide?a=7&b=2` | `{"result":3.5}` |
 | `GET /health` | Readiness, active environment, and whether its configuration is present |

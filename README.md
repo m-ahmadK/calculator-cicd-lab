@@ -7,7 +7,7 @@ A small Node.js HTTP service with no third-party application dependencies. It ac
 | `GET /add?a=2&b=3` | `{"result":5}` |
 | `GET /multiply?a=2&b=3` | `{"result":6}` |
 | `GET /divide?a=7&b=2` | `{"result":3.5}` |
-| `GET /health` | Status and whether environment configuration is present |
+| `GET /health` | Readiness, active environment, and whether its configuration is present |
 
 Use Node.js 24.21.0 and npm. Run `npm ci`, `npm run lint`, `npm run coverage`, then `npm start`. Open [a sample request](http://localhost:8080/add?a=2&b=3).
 
@@ -23,3 +23,5 @@ Use a gitignored `.env` for local configuration. Run `node --env-file=.env src/s
 Use `npm run load -- http://127.0.0.1:8080 baseline load-results/baseline.json` to measure the running lab server. Scenario names are `baseline`, `stress`, `spike`, `soak`, and `ci`.
 
 See [PIPELINE.md](PIPELINE.md) for the workflow and [LAB_REPORT.md](LAB_REPORT.md) for the lab record.
+
+Missing, empty or invalid operands return HTTP 400.
